@@ -129,8 +129,8 @@ el('clearReview').onclick=()=>{fields.forEach(f=>f.value='');render();fields[0].
 })()
 </script><article id="pilot"><small>Artifact 4 · Assignment 4.5 · AI Project Budgeting</small>
 <h2>When do we get those 20 hours back?</h2>
-<p>My colleague spent three hours every Friday preparing one report. I spent 20 hours building a tool to help him. <b>If he can finish in 75 minutes, we come out ahead on the 12th report.</b></p><a class="cta" href="#calculator">Try the break-even calculator ↓</a><div class="intro"><div><h3>Introduction</h3><p>In my AIML-500 professional assessment, I rated myself 4 out of 5 for identifying business applications for AI and 2 out of 5 for budgeting. I chose a project I already knew well to work on that gap.</p><p>Every Friday, a colleague compiles a sales and membership report. I built a tool that produces a draft in one click. My colleague still has to catch exceptions, such as an account that looks overdue because the member pays in installments.</p></div>
-<div><h3>Description</h3><p>I already pay for the AI subscription and would keep it either way. The investment here is my time. At $50 an hour, the 20 hours I spent building the tool represent $1,000 in staff time.</p><p>The calculator uses the same hourly rate for both of us. The one thing I still need to measure is how long it takes him to finish each report with AI.</p></div></div>
+<p>My colleague spent three hours every Friday preparing one report. I spent 20 hours building a tool to help him. <b>Editing the draft takes him about 20 minutes. We come out ahead on the eighth report.</b></p><a class="cta" href="#calculator">Try the break-even calculator ↓</a><div class="intro"><div><h3>Introduction</h3><p>In my AIML-500 professional assessment, I rated myself 4 out of 5 for identifying business applications for AI and 2 out of 5 for budgeting. I chose a project I already knew well to work on that gap.</p><p>Every Friday, a colleague compiles a sales and membership report. I built a tool that produces a draft in one click. My colleague still has to catch exceptions, such as an account that looks overdue because the member pays in installments.</p></div>
+<div><h3>Description</h3><p>I already pay for the AI subscription and would keep it either way. The investment here is my time. At $50 an hour, the 20 hours I spent building the tool represent $1,000 in staff time.</p><p>The calculator uses the same hourly rate for both of us. I use his usual editing time of about 20 minutes as the starting point.</p></div></div>
 <h3>Objective</h3><p>Drawing on John Doerr’s <cite>Measure What Matters</cite>, I chose two targets for a four-week pilot. Save at least an hour per report on average and keep the number of corrections after distribution at or below the previous four weeks.</p>
 <style>
 #calculator{scroll-margin-top:80px;color:#103d34}
@@ -146,32 +146,55 @@ el('clearReview').onclick=()=>{fields.forEach(f=>f.value='');render();fields[0].
 <div id="calculator" class="budget"><small>Break-even calculator · One report per week</small>
 <h3>How long does the report take now?</h3>
 <p>Include checking the numbers, fixing mistakes and sending the report. Try your own estimate below.</p>
-<label>Minutes per report with AI<input type="number" min="0" step="1" value="75" style="max-width:190px" aria-describedby="estimateNote"></label>
-<p id="estimateNote">75 minutes is an estimate. The original report took 180 minutes.</p>
+<label>Minutes per report with AI<input type="number" min="0" step="1" value="20" style="max-width:190px" aria-describedby="estimateNote"></label>
+<p id="estimateNote">Editing usually takes about 20 minutes. The original report took 180 minutes.</p>
 <div class="result" aria-live="polite" aria-atomic="true" id="timeOut"></div>
+<figure style="margin:22px 0;background:#fffef8;padding:12px;border-radius:6px"><figcaption><b>Total staff hours since setup</b></figcaption>
+<div style="display:flex;gap:16px;flex-wrap:wrap;font:bold 15px system-ui;margin:12px 0"><span style="color:#99451c">━ By hand</span><span style="color:#086953">┄ AI setup + editing</span></div>
+<svg id="hoursPlot" role="img" style="display:block;width:100%;max-width:760px;margin:auto" xmlns="http://www.w3.org/2000/svg"></svg>
+<p id="plotNote"></p></figure>
 <p id="annualResult"></p>
 <p>Dollar amounts show the value of staff time at $50 an hour. Payroll stays the same.</p>
-<div class="presets"><button type="button" id="resetCosts">Reset to 75 minutes</button></div></div>
+<div class="presets"><button type="button" id="resetCosts">Reset to 20 minutes</button></div></div>
 <h3>Process</h3><ol style="max-width:76ch;padding-left:1.3em">
-<li><p><b>Count the time saved each Friday.</b> In the 75-minute example, we save 105 minutes per report. That’s 1 hour and 45 minutes, worth $87.50.</p></li>
-<li><p><b>Recover the setup time.</b> After 11 reports, we’ve saved 19 hours and 15 minutes. We still owe ourselves 45 minutes. After 12 reports, we’ve saved 21 hours, putting us one hour ahead.</p></li>
+<li><p><b>Count the time saved each Friday.</b> Going from three hours to 20 minutes saves 2 hours and 40 minutes per report, worth about $133.33.</p></li>
+<li><p><b>Recover the setup time.</b> After seven reports, we’re still 1 hour and 20 minutes short. After eight, the manual process would have taken 24 hours. Building the tool and editing eight drafts takes 22 hours and 40 minutes. We’re ahead by 1 hour and 20 minutes.</p></li>
 <li><p><b>Check the estimate.</b> I would time four Friday reports, count any corrections and include any time I spend maintaining the tool. I’d then use the average weekly time in the calculator.</p></li></ol>
 <h3>Tools and Technologies Used</h3><p>My colleague uses Salesforce, our membership database and spreadsheets to prepare the report. I built the calculator in HTML, CSS and JavaScript and published it on GitHub Pages. It uses only the minutes entered here, so readers can test the example without access to our records.</p>
-<h3>Value Proposition</h3><p>A manager can see how long the team needs to use the tool to justify building it. If we only needed ten more reports, the 75-minute example would leave us two and a half hours short of recovering my time.</p>
+<h3>Value Proposition</h3><p>A manager can see how long the team needs to use the tool to justify building it. If we only needed six reports, we’d spend four more hours building the tool and editing drafts than we would doing the work by hand.</p>
 <div class="intro"><div><h3>Unique Value</h3><p>The calculator counts my time and my colleague’s time together. It also gives me a way to challenge my own tendency to overengineer. If I spend another five hours on a feature that saves him five minutes a week, it takes 60 more reports just to recover those five hours.</p></div>
 <div><h3>Relevance</h3><p>The same calculation works for invoice reviews or weekly research summaries. Choose one finished output, include the time someone spends correcting it and decide what the team could do with the hours it frees up. Payroll may stay exactly the same.</p></div></div>
-<h3>References</h3><p>Doerr, J. (2018). <cite>Measure what matters: How Google, Bono, and the Gates Foundation rock the world with OKRs.</cite> Portfolio. <a style="text-decoration:underline" href="https://www.whatmatters.com/articles/ted-talk">Related talk by John Doerr ↗</a></p><p>Coursework adapted from my Workshop 1 professional assessment, AIML-500, Indiana Wesleyan University. The assisted time is an estimate. The projection assumes 52 weekly reports and no additional subscription fees.</p>
+<h3>References</h3><p>Doerr, J. (2018). <cite>Measure what matters: How Google, Bono, and the Gates Foundation rock the world with OKRs.</cite> Portfolio. <a style="text-decoration:underline" href="https://www.whatmatters.com/articles/ted-talk">Related talk by John Doerr ↗</a></p><p>Coursework adapted from my Workshop 1 professional assessment, AIML-500, Indiana Wesleyan University. Editing time is approximate. The projection assumes 52 weekly reports and no additional subscription fees.</p>
 <a class="jump" href="#data">↑ Artifact 3</a> <a class="jump" href="#top">↑ Back to top</a></article>
 <script>
 (()=>{
 const box=document.querySelector('#calculator'),field=box.querySelector('input'),out=box.querySelector('#timeOut'),annual=box.querySelector('#annualResult');
 const money=m=>(m*50/60).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:m%6?2:0});
 function duration(m){const h=Math.floor(m/60),r=m%60;return [h?h+(h===1?' hour':' hours'):'',r||!h?r+(r===1?' minute':' minutes'):''].filter(Boolean).join(' ')}
+const plot=box.querySelector('#hoursPlot'),note=box.querySelector('#plotNote');
+function chart(n){
+const cross=n<180?1200/(180-n):Infinity,end=cross<=10?16:cross<=24?32:52;
+const w=plot.clientWidth<480?330:620,h=260,left=43,right=w-16,top=18,bottom=214;
+const step=Math.ceil(Math.max(end*3,20+end*n/60)/4);
+const x=t=>left+(right-left)*t/end,y=v=>bottom-(bottom-top)*v/(4*step);
+const label=(a,b,str,align='middle')=>'<text x="'+a+'" y="'+b+'" font-family="system-ui" font-size="14" fill="#173e35" text-anchor="'+align+'">'+str+'</text>';
+const line=(a,b,c,d,color,weight=1,dash='none')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'"/>';
+let svg='';
+for(let i=0;i<=4;i++){let v=i*step,t=i*end/4;svg+=line(left,y(v),right,y(v),'#d2d9cf')+label(left-7,y(v)+5,v,'end')+label(x(t),235,t)}
+svg+=label((left+right)/2,256,'Weeks')+line(left,y(0),right,y(end*3),'#99451c',3)+line(left,y(20),right,y(20+end*n/60),'#086953',3,'8 4');
+if(cross<=end){
+const a=x(cross),b=y(cross*3);
+svg+=line(a,b,a,bottom,'#173e35',1,'3 3')+'<circle cx="'+a+'" cy="'+b+'" r="5" fill="#173e35" stroke="white" stroke-width="2"/>'+label(Math.min(right-44,Math.max(left+45,a)),b<50?b+28:b-20,'Break-even');
+}
+plot.setAttribute('viewBox','0 0 '+w+' '+h);
+note.textContent='The AI line starts at 20 hours because I had to build the tool first. '+(cross<=end?'The lines cross at '+Number(cross.toFixed(2))+' weeks. After that, AI takes fewer total hours.':n>=180?'The lines never cross.':'The lines cross after the first year.');
+plot.setAttribute('aria-label',note.textContent);plot.innerHTML=svg;
+}
 function render(){
 const n=field.valueAsNumber;
-annual.textContent='';
+annual.textContent='';plot.parentElement.hidden=true;
 if(!Number.isSafeInteger(n)||n<0||n>1e9){out.textContent='Enter a whole number of minutes, zero or more.';return}
-const saved=180-n,net=saved*52-1200;
+plot.parentElement.hidden=false;chart(n);const saved=180-n,net=saved*52-1200;
 if(saved<=0)out.innerHTML='<b>No break-even point</b><div>'+(saved===0?'Both approaches take three hours.':'AI adds '+duration(-saved)+' per report.')+' The 20 setup hours are never recovered.</div>';
 else{
 const week=Math.ceil(1200/saved),over=week*saved-1200;
@@ -179,7 +202,7 @@ out.innerHTML='<b>Break-even in week '+week+'</b><div>Each report saves '+durati
 }
 annual.textContent='After 52 reports, including the 20 hours spent on setup, '+(net===0?'the team breaks even.':'the team '+(net>0?'saves ':'spends an extra ')+duration(Math.abs(net))+', worth '+money(Math.abs(net))+' in staff time.');
 }
-field.oninput=render;box.querySelector('#resetCosts').onclick=()=>{field.value=field.defaultValue;render()};render();
+window.addEventListener('resize',render);field.oninput=render;box.querySelector('#resetCosts').onclick=()=>{field.value=field.defaultValue;render()};render();
 })()</script><section id=about><div><small>About me</small><h2>From industry research to AI engineering.</h2></div><div><p>I began as a research intern at the Association for Uncrewed Vehicle Systems International (AUVSI). Today I manage research analytics and applied AI, working with analysts and engineers on questions about the robotics industry and how our association serves its members.</p><p>My background in international business and business analytics at Lewis University shaped how I approach technical projects. I start by asking who will use the result and what decision they need to make.</p><p>At Indiana Wesleyan University, I’m pursuing graduate studies in computer systems and AI with the goal of becoming an AI engineer. I’m especially interested in building systems that make data quality issues visible to the people who can resolve them.</p><strong>My toolkit</strong><p>SQL Server · Tableau · Excel · Power Query · Python</p></div></section>
 <footer>David Ambrozic · Chicago, IL<a href="#top">Back to top ↑</a></footer></main>
 <script>const buttons=document.querySelectorAll('.exercise button');buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('output').textContent=['An autonomous flight shows the aircraft could fly without live piloting. To say it learned to fly, I would need evidence about how its control software was developed.','This is the one I would send. The record supports both the achievement and the duration. I would include the three-meter altitude in the first paragraph.','One hover gives us no evidence about performance across all terrain. Expand 2024 above to see why the surface matters.'][i]})</script></html>

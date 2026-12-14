@@ -128,11 +128,10 @@ el('grade').onclick=()=>{const pending=fields.find(f=>!f.value);if(pending){el('
 el('clearReview').onclick=()=>{fields.forEach(f=>f.value='');render();fields[0].focus()}
 })()
 </script><article id="pilot"><small>Artifact 4 · Assignment 4.5 · AI Project Budgeting</small>
-<h2>Is a one-click report worth the cost?</h2>
-<p><b>Would you spend $25 to give a colleague 1 hour and 45 minutes back every Friday?</b> In this example, that’s the cost of one AI draft before setup. If our existing plan covers it, the extra charge per draft is zero.</p><a class="cta" href="#calculator">Try the budget calculator ↓</a>
-<div class="intro"><div><h3>Introduction</h3><p>In my AIML-500 professional assessment, I rated myself 4 out of 5 for identifying business applications for AI and 2 out of 5 for budgeting. I chose a project I already knew well to work on that gap.</p><p>Every Friday, a colleague compiles a sales and membership report. I built a tool that produces a draft in one click. My colleague still has to catch exceptions, such as an account that looks overdue because the member pays in installments.</p></div>
-<div><h3>Description</h3><p>This interactive calculator compares preparing the report manually with two ways of paying for AI assistance. One uses a fixed subscription. The other charges for the credits consumed by each run, including retries.</p><p>Managers can compare the time it takes to finish a report with the extra money they would spend in the first year. The example assumes one report a week for 52 weeks.</p></div></div>
-<h3>Objective</h3><p>I wanted to give the person approving the budget a way to decide whether another automated check is worth paying for. Following John Doerr’s approach to measurable results, I set a proposed target for a four-week pilot. Reduce average preparation time by at least one hour per report without increasing the number of errors found after distribution.</p>
+<h2>When do we get those 20 hours back?</h2>
+<p>My colleague spent three hours every Friday preparing one report. I spent 20 hours building a tool to help him. <b>If he can finish in 75 minutes, we come out ahead on the 12th report.</b></p><a class="cta" href="#calculator">Try the break-even calculator ↓</a><div class="intro"><div><h3>Introduction</h3><p>In my AIML-500 professional assessment, I rated myself 4 out of 5 for identifying business applications for AI and 2 out of 5 for budgeting. I chose a project I already knew well to work on that gap.</p><p>Every Friday, a colleague compiles a sales and membership report. I built a tool that produces a draft in one click. My colleague still has to catch exceptions, such as an account that looks overdue because the member pays in installments.</p></div>
+<div><h3>Description</h3><p>I already pay for the AI subscription and would keep it either way. The investment here is my time. At $50 an hour, the 20 hours I spent building the tool represent $1,000 in staff time.</p><p>The calculator uses the same hourly rate for both of us. The one thing I still need to measure is how long it takes him to finish each report with AI.</p></div></div>
+<h3>Objective</h3><p>Drawing on John Doerr’s <cite>Measure What Matters</cite>, I chose two targets for a four-week pilot. Save at least an hour per report on average and keep the number of corrections after distribution at or below the previous four weeks.</p>
 <style>
 #calculator{scroll-margin-top:80px;color:#103d34}
 #calculator .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0}
@@ -144,44 +143,43 @@ el('clearReview').onclick=()=>{fields.forEach(f=>f.value='');render();fields[0].
 #calculator .presets button[aria-pressed=true]{background:#103d34;color:white}
 #calculator summary{cursor:pointer;font:600 16px system-ui}
 </style>
-<div id="calculator" class="budget"><small>Weekly report · Example figures</small>
-<h3>How much time do we get back?</h3>
-<div class="pair"><label>By hand (minutes)<input type=number min=0 value=180></label><label>With AI, including review (minutes)<input type=number min=0 value=75></label></div>
-<div class="result" aria-live="polite" id="timeOut"></div>
-<h3>What would we pay?</h3>
-<p>Choose how we pay for the same finished report. The time above stays fixed so you can see what extra drafts cost.</p>
-<div class="presets"><button>Existing plan</button><button>Pay for 1 draft</button><button>Pay for 3 drafts</button></div>
-<div class="result" aria-live="polite" id="cashOut"></div>
-<p>These dollars are expenses. If payroll stays the same, the benefit is time. My colleague could spend Friday morning investigating why renewals fell instead of copying numbers between spreadsheets.</p>
-<details><summary>Change setup and pricing assumptions</summary><div class="pair">
-<label>One-time setup ($)<input type=number min=0 step=any value=400></label><label>Extra monthly plan fee ($)<input type=number min=0 step=any value=0></label><label>Credits per draft<input type=number min=0 step=any value=100></label><label>Price per credit ($)<input type=number min=0 step=any value=0.25></label></div>
-<p>Use zero for the plan fee if the subscription already covers this work. Pay-per-credit scenarios replace the plan fee.</p></details>
-<div class="presets"><button id="resetCosts">Reset example</button></div></div><h3>Process</h3>
-<ol style="max-width:76ch;padding-left:1.3em">
-<li><p><b>Define the baseline.</b> I counted the full workflow from opening the source files through approving the numbers. For the example, I allowed 180 minutes for the manual report and 75 minutes for the assisted version, including review.</p></li>
-<li><p><b>Count the hours.</b> Saving 105 minutes each Friday frees up 91 hours over 52 weeks. I kept those hours separate from the budget because my colleague still earns the same salary.</p></li>
-<li><p><b>Change one assumption.</b> At 100 credits per run and $0.25 per credit, one draft costs $25 each week, or $1,300 a year. Three runs cost $3,900 a year. Holding review time and accuracy constant isolates the effect of those two extra runs.</p></li>
-<li><p><b>Check the estimate against real work.</b> For the proposed pilot, I would compare four Friday reports with the previous four, log the credits used per approved report and track corrections. I would flag unusual weeks, such as month-end reporting, before drawing conclusions.</p></li></ol>
-<h3>Tools and Technologies Used</h3><p>I used my AIML-500 assessment to select the budgeting skill and the weekly reporting workflow to define the inputs. HTML provides the editable fields, CSS arranges the comparison for desktop and mobile, and JavaScript recalculates time and first-year expenses as inputs change. GitHub Pages hosts the exercise. The calculator runs in the browser without calling a paid AI service.</p>
-<h3>Value Proposition</h3><p>A manager can use this calculator to put a dollar amount on a proposed change before committing development time. In this example, two extra runs cost $2,600 a year. I would ask what additional errors those runs catch and how much correcting those errors currently costs us.</p>
-<div class="intro"><div><h3>Unique Value</h3><p>The calculator lets a manager change the number of runs independently of staff time. That makes it possible to see when a feature adds expense even though the employee receives the same report at the same time.</p></div>
+<div id="calculator" class="budget"><small>Break-even calculator · One report per week</small>
+<h3>How long does the report take now?</h3>
+<p>Include checking the numbers, fixing mistakes and sending the report. Try your own estimate below.</p>
+<label>Minutes per report with AI<input type="number" min="0" step="1" value="75" style="max-width:190px" aria-describedby="estimateNote"></label>
+<p id="estimateNote">75 minutes is an estimate. The original report took 180 minutes.</p>
+<div class="result" aria-live="polite" aria-atomic="true" id="timeOut"></div>
+<p id="annualResult"></p>
+<p>Dollar amounts show the value of staff time at $50 an hour. Payroll stays the same.</p>
+<div class="presets"><button type="button" id="resetCosts">Reset to 75 minutes</button></div></div>
+<h3>Process</h3><ol style="max-width:76ch;padding-left:1.3em">
+<li><p><b>Count the time saved each Friday.</b> In the 75-minute example, we save 105 minutes per report. That’s 1 hour and 45 minutes, worth $87.50.</p></li>
+<li><p><b>Recover the setup time.</b> After 11 reports, we’ve saved 19 hours and 15 minutes. We still owe ourselves 45 minutes. After 12 reports, we’ve saved 21 hours, putting us one hour ahead.</p></li>
+<li><p><b>Check the estimate.</b> I would time four Friday reports, count any corrections and include any time I spend maintaining the tool. I’d then use the average weekly time in the calculator.</p></li></ol>
+<h3>Tools and Technologies Used</h3><p>My colleague uses Salesforce, our membership database and spreadsheets to prepare the report. I built the calculator in HTML, CSS and JavaScript and published it on GitHub Pages. It uses only the minutes entered here, so readers can test the example without access to our records.</p>
+<h3>Value Proposition</h3><p>A manager can see how long the team needs to use the tool to justify building it. If we only needed ten more reports, the 75-minute example would leave us two and a half hours short of recovering my time.</p>
+<div class="intro"><div><h3>Unique Value</h3><p>The calculator counts my time and my colleague’s time together. It also gives me a way to challenge my own tendency to overengineer. If I spend another five hours on a feature that saves him five minutes a week, it takes 60 more reports just to recover those five hours.</p></div>
 <div><h3>Relevance</h3><p>The same calculation works for invoice reviews or weekly research summaries. Choose one finished output, include the time someone spends correcting it and decide what the team could do with the hours it frees up. Payroll may stay exactly the same.</p></div></div>
-<h3>References</h3><p>Doerr, J. (2018). <cite>Measure what matters: How Google, Bono, and the Gates Foundation rock the world with OKRs.</cite> Portfolio. <a style="text-decoration:underline" href="https://www.whatmatters.com/articles/ted-talk">Related talk by John Doerr ↗</a></p><p>Coursework adapted from my Workshop 1 professional assessment, AIML-500, Indiana Wesleyan University. All prices and time estimates are illustrative.</p>
+<h3>References</h3><p>Doerr, J. (2018). <cite>Measure what matters: How Google, Bono, and the Gates Foundation rock the world with OKRs.</cite> Portfolio. <a style="text-decoration:underline" href="https://www.whatmatters.com/articles/ted-talk">Related talk by John Doerr ↗</a></p><p>Coursework adapted from my Workshop 1 professional assessment, AIML-500, Indiana Wesleyan University. The assisted time is an estimate. The projection assumes 52 weekly reports and no additional subscription fees.</p>
 <a class="jump" href="#data">↑ Artifact 3</a> <a class="jump" href="#top">↑ Back to top</a></article>
 <script>
 (()=>{
-const box=document.querySelector('#calculator'),fields=[...box.querySelectorAll('input')],buttons=[...box.querySelectorAll('button')],time=box.querySelector('#timeOut'),cash=box.querySelector('#cashOut');
-let runs=1;
-const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(n)?0:2});
+const box=document.querySelector('#calculator'),field=box.querySelector('input'),out=box.querySelector('#timeOut'),annual=box.querySelector('#annualResult');
+const money=m=>(m*50/60).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:m%6?2:0});
+function duration(m){const h=Math.floor(m/60),r=m%60;return [h?h+(h===1?' hour':' hours'):'',r||!h?r+(r===1?' minute':' minutes'):''].filter(Boolean).join(' ')}
 function render(){
-buttons.slice(0,3).forEach((b,i)=>b.setAttribute('aria-pressed',[0,1,3][i]===runs));
-const [a,b,setup,fee,credits,price]=fields.map(f=>f.value!==''&&f.validity.valid?f.valueAsNumber:NaN);
-const m=Math.abs(a-b),word=a>b?'saved':'added',weekly=runs*credits*price,annual=runs?weekly*52:fee*12;
-const duration=[m>=60?Math.floor(m/60)+' hr':'',m%60?m%60+' min':''].join(' ').trim();
-time.innerHTML=!Number.isFinite(m)?'Enter both times in whole minutes.':m?'<b>'+duration+' '+word+' per report</b><div>'+a+' min by hand vs. '+b+' min with AI · '+Number((m*52/60).toFixed(1))+' hours '+word+' per year</div>':'<b>No time saved</b>';
-cash.innerHTML=!Number.isFinite(annual+setup)?'Enter a nonnegative amount in each relevant pricing field.':'<b>'+usd(annual+setup)+' extra in year one</b><div>'+(runs?usd(credits*price)+' per draft × '+runs+' × 52 weeks':usd(fee)+' extra per month × 12 months')+' = '+usd(annual)+'</div><div>'+usd(annual)+' for AI + '+usd(setup)+' for setup = '+usd(annual+setup)+'</div>';
+const n=field.valueAsNumber;
+annual.textContent='';
+if(!Number.isSafeInteger(n)||n<0||n>1e9){out.textContent='Enter a whole number of minutes, zero or more.';return}
+const saved=180-n,net=saved*52-1200;
+if(saved<=0)out.innerHTML='<b>No break-even point</b><div>'+(saved===0?'Both approaches take three hours.':'AI adds '+duration(-saved)+' per report.')+' The 20 setup hours are never recovered.</div>';
+else{
+const week=Math.ceil(1200/saved),over=week*saved-1200;
+out.innerHTML='<b>Break-even in week '+week+'</b><div>Each report saves '+duration(saved)+' ('+money(saved)+').</div><div>After '+week+' reports, you’ve saved '+duration(week*saved)+'. '+(over?'That puts you '+duration(over)+' ahead after setup.':'That covers setup exactly. Savings start in week '+(week+1)+'.')+'</div>';
 }
-buttons.forEach((btn,i)=>btn.onclick=()=>{runs=[0,1,3,1][i];if(i===3)fields.forEach(f=>f.value=f.defaultValue);render()});box.oninput=render;render();
+annual.textContent='After 52 reports, including the 20 hours spent on setup, '+(net===0?'the team breaks even.':'the team '+(net>0?'saves ':'spends an extra ')+duration(Math.abs(net))+', worth '+money(Math.abs(net))+' in staff time.');
+}
+field.oninput=render;box.querySelector('#resetCosts').onclick=()=>{field.value=field.defaultValue;render()};render();
 })()</script><section id=about><div><small>About me</small><h2>From industry research to AI engineering.</h2></div><div><p>I began as a research intern at the Association for Uncrewed Vehicle Systems International (AUVSI). Today I manage research analytics and applied AI, working with analysts and engineers on questions about the robotics industry and how our association serves its members.</p><p>My background in international business and business analytics at Lewis University shaped how I approach technical projects. I start by asking who will use the result and what decision they need to make.</p><p>At Indiana Wesleyan University, I’m pursuing graduate studies in computer systems and AI with the goal of becoming an AI engineer. I’m especially interested in building systems that make data quality issues visible to the people who can resolve them.</p><strong>My toolkit</strong><p>SQL Server · Tableau · Excel · Power Query · Python</p></div></section>
 <footer>David Ambrozic · Chicago, IL<a href="#top">Back to top ↑</a></footer></main>
 <script>const buttons=document.querySelectorAll('.exercise button');buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('output').textContent=['An autonomous flight shows the aircraft could fly without live piloting. To say it learned to fly, I would need evidence about how its control software was developed.','This is the one I would send. The record supports both the achievement and the duration. I would include the three-meter altitude in the first paragraph.','One hover gives us no evidence about performance across all terrain. Expand 2024 above to see why the surface matters.'][i]})</script></html>

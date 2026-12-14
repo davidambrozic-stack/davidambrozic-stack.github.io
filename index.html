@@ -45,7 +45,7 @@ verify:['Model check','Does the manufacturer confirm a match?','The manufacturer
 event:['Status','What happened on June 18?','The release says the final eight aircraft changed hands. The order was signed in January.',[
 ['Delivery','compare'],['Contract','timing'],['Both statuses','split']]],
 split:['Event dates','Which record belongs to June?','One announcement can describe several events. The purchase and the final shipment took place five months apart.',[
-['Keep the June delivery separate','compare'],['Check the January award','contract']]],
+['Keep the June delivery separate','compare'],['Review the existing January award only','duplicate']]],
 contract:['Contract check','Does the award need a new row?','The database already contains the January order for 20 KD-40s. It has no record of a contract amendment.',[
 ['Skip the existing award and verify the shipment','release'],['Finish the contract review','duplicate']]],
 compare:['Duplicate check','Is this the same handover?','A March 3 row records 12 KD-40s for Marlow County. A June 19 trade story repeats the June 18 release. No June delivery is logged.',[
@@ -60,7 +60,7 @@ thin:['Hold for evidence','The headline describes the full order. Recording 20 n
 variant:['Check the variant','The X changes the model. Punctuation can be normalized, but dropping a model suffix could assign the event to the wrong aircraft.'],
 pending:['Send to an analyst','Keep the evidence with the question that needs resolving. Leave the example out of training until a reviewer confirms the facts.'],
 timing:['Recheck the event date','The January order is background information. The new event is the handover in June.'],
-duplicate:['No new contract row','The January award is already recorded. The delivery still needs a separate review. You can return to the contract check to follow that branch.'],
+duplicate:['No new contract row','The January award is already recorded. The delivery still needs a separate review. Change your last choice to review the shipment.'],
 merge:['A real event would disappear','The same customer received the same model twice. Compare the dates and quantities before merging records.'],
 twice:['One shipment would count twice','The articles describe the same eight aircraft. Keep the manufacturer’s release and use the trade article as supporting evidence.'],
 over:['The total would reach 32','Adding 20 to the 12 already recorded would overstate the order by 12. Record only the units handed over in June.'],
